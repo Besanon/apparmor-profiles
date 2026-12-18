@@ -29,37 +29,6 @@ profile djview /{,usr/}bin/djview {
 
   signal (read) set=(kill,term) peer=lxqt-session,
 
-  include <abstractions/bus/session/own>
-
-  dbus bind bus=session name=org.gnome.evince.Daemon{,.*},
-  dbus receive bus=session path=/org/gnome/evince/Daemon{,/**}
-       interface=org.gnome.evince.Daemon{,.*}
-       peer=(name="@{busname}"),
-  dbus send bus=session path=/org/gnome/evince/Daemon{,/**}
-       interface=org.gnome.evince.Daemon{,.*}
-       peer=(name="{@{busname},org.freedesktop.DBus}"),
-  dbus (send receive) bus=session path=/org/gnome/evince/Daemon{,/**}
-       interface=org.freedesktop.DBus.Properties
-       member={Get,GetAll,Set,PropertiesChanged}
-       peer=(name="{@{busname},org.freedesktop.DBus}"),
-  dbus receive bus=session path=/org/gnome/evince/Daemon{,/**}
-       interface=org.freedesktop.DBus.Introspectable
-       member=Introspect
-       peer=(name="@{busname}"),
-  dbus receive bus=session path=/org/gnome/evince/Daemon{,/**}
-       interface=org.freedesktop.DBus.ObjectManager
-       member=GetManagedObjects
-       peer=(name="{@{busname},org.gnome.evince.Daemon{,.*}}"),
-  dbus send bus=session path=/org/gnome/evince/Daemon{,/**}
-       interface=org.freedesktop.DBus.ObjectManager
-       member={InterfacesAdded,InterfacesRemoved}
-       peer=(name="{@{busname},org.freedesktop.DBus}"),
-
-  dbus send bus=session path=/org/gtk/vfs/metadata
-       interface=org.gtk.vfs.Metadata
-       member={Set,GetTreeFromDevice}
-       peer=(name=:*, label=gvfsd-metadata),
-
   @{exec_path} mr,
 
   @{sh_path}                 rix,
