@@ -31,17 +31,6 @@ profile meld /{,usr/}bin/meld flags=(attach_disconnected, attach_disconnected.pa
   capability fowner,
   capability mknod,
 
-  dbus send
-  	bus=session
-  	path="/org/gnome/meld"
-  	interface="org.gtk.{Actions,Application}"
-  	peer=(name="org.gnome.meld",label=@{profile_name}),
-  dbus receive
-  	bus=session
-  	path="/org/gnome/meld"
-  	interface="org.gtk.{Actions,Application}"
-  	peer=(name=":[0-9]*.[0-9]*",label=@{profile_name}),
-
   @{exec_path}					mr,
 
   @{bin}/bwrap                          Px -> meld//&glycin,
